@@ -28,6 +28,7 @@ export async function generateMetadata({
   let title = 'Shop Natural Herbal Wellness & Botanicals';
   let description =
     'Explore Arboveya’s curated collection of natural herbal teas, organic supplements, botanical skincare, and holistic remedies with worldwide shipping.';
+  let canonicalPath = '/shop';
 
   if (query) {
     title = `Search "${query}" — Herbal Wellness Shop`;
@@ -35,6 +36,11 @@ export async function generateMetadata({
   } else if (category && category !== 'All Products') {
     title = `${category} — Natural Herbal Products`;
     description = `Shop authentic ${category} crafted from pure botanical ingredients at Arboveya. Worldwide shipping available.`;
+    canonicalPath = `/shop?category=${encodeURIComponent(category)}`;
+  } else if (resolved.wellnessNeed && resolved.wellnessNeed !== 'All Wellness Needs') {
+    title = `${resolved.wellnessNeed} — Herbal Wellness Solutions`;
+    description = `Discover natural herbal products for ${resolved.wellnessNeed} at Arboveya. Pure plant-based remedies delivered worldwide.`;
+    canonicalPath = `/shop?wellnessNeed=${encodeURIComponent(resolved.wellnessNeed)}`;
   } else if (need && need !== 'All Wellness Needs') {
     title = `${need} — Herbal Wellness Solutions`;
     description = `Discover natural herbal products for ${need} at Arboveya. Pure plant-based remedies delivered worldwide.`;
@@ -43,7 +49,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: buildAlternates('/shop'),
+    alternates: buildAlternates(canonicalPath),
     openGraph: {
       title: `${title} | Arboveya`,
       description,
