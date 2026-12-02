@@ -42,29 +42,37 @@ const trustItems = [
   }
 ];
 
-export default function TrustBadges() {
+export interface TrustBadgesProps {
+  items?: { title: string; subtitle: string }[];
+}
+
+export default function TrustBadges({ items }: TrustBadgesProps) {
   return (
     <section className="bg-[#f7f9f6] py-6 border-t border-[#e2eae2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-center">
-          {trustItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex items-center space-x-3 justify-start sm:justify-center md:justify-start"
-            >
-              <div className="p-2 rounded-full bg-[#ecf2ed] flex-shrink-0">
-                {item.icon}
+          {trustItems.map((item, idx) => {
+            const title = items?.[idx]?.title || item.title;
+            const subtitle = items?.[idx]?.subtitle || item.subtitle;
+            return (
+              <div
+                key={idx}
+                className="flex items-center space-x-3 justify-start sm:justify-center md:justify-start"
+              >
+                <div className="p-2 rounded-full bg-[#ecf2ed] flex-shrink-0">
+                  {item.icon}
+                </div>
+                <div>
+                  <h4 className="text-[11px] sm:text-xs font-bold tracking-[0.14em] text-[#1c3f24] uppercase">
+                    {title}
+                  </h4>
+                  <p className="text-[11px] text-[#6b7b6e]">
+                    {subtitle}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 className="text-[11px] sm:text-xs font-bold tracking-[0.14em] text-[#1c3f24] uppercase">
-                  {item.title}
-                </h4>
-                <p className="text-[11px] text-[#6b7b6e]">
-                  {item.subtitle}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

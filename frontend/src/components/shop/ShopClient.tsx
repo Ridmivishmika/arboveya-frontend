@@ -3,7 +3,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, usePathname } from 'next/navigation';
+import { getLocaleFromPathname, getUiTranslations, localizePath } from '@/lib/i18n';
 import {
   Star,
   ChevronRight,
@@ -46,6 +47,9 @@ export default function ShopClient({
   initialSearchQuery = ''
 }: ShopClientProps) {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const t = getUiTranslations(locale);
   const { addToCart } = useCart();
   const { user } = useAuth();
 
@@ -532,7 +536,7 @@ export default function ShopClient({
       <div className="space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-[#e5ece5]">
           <h3 className="font-sans text-xs font-bold tracking-[0.15em] text-[#1c3f24] uppercase">
-            CATEGORIES
+            {t.shop.categories}
           </h3>
           {selectedCategories.length > 0 && (
             <button
@@ -1068,7 +1072,7 @@ export default function ShopClient({
                     >
                       {/* Product Image Container */}
                       <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#f4f7f4] border border-[#e4ece4] mb-3 group-hover:border-[#24492d]/40 transition-all">
-                        <Link href={`/shop/${product.id}`} className="block w-full h-full relative">
+                        <Link href={localizePath(`/shop/${product.id}`, locale)} className="block w-full h-full relative">
                           {product.imageUrl ? (
                             <Image
                               src={resolveBackendImageUrl(product.imageUrl, '/images/gotu-kola-tea.jpg')}
@@ -1103,7 +1107,7 @@ export default function ShopClient({
                         <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/50 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-20">
                           {user && (user.role === 'Seller' || user.role === 'Admin') ? (
                             <Link
-                              href={`/shop/${product.id}`}
+                              href={localizePath(`/shop/${product.id}`, locale)}
                               className="w-full py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-1.5 bg-white text-[#1c3f24] hover:bg-[#24492d] hover:text-white"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -1135,7 +1139,7 @@ export default function ShopClient({
                       </div>
 
                       {/* Product Info Link */}
-                      <Link href={`/shop/${product.id}`} className="block group-hover:opacity-95 min-w-0 overflow-hidden">
+                      <Link href={localizePath(`/shop/${product.id}`, locale)} className="block group-hover:opacity-95 min-w-0 overflow-hidden">
                         {/* Category & Wellness Need */}
                         <div className="flex items-center gap-1 text-[10px] text-[#718875] font-medium tracking-wide uppercase truncate mb-0.5 min-w-0">
                           <span className="truncate">{product.categoryName || getProductCategories(product)[0] || 'Botanical'}</span>

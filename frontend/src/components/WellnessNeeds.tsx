@@ -3,8 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { WellnessNeed, Product } from '@/types';
 import { resolveBackendImageUrl } from '@/lib/api';
+import { getLocaleFromPathname, localizePath } from '@/lib/i18n';
 
 // Custom SVG Icons for the 11 Wellness Needs
 function WellnessIcon({ name = 'leaf' }: { name?: string }) {
@@ -102,9 +104,16 @@ function WellnessIcon({ name = 'leaf' }: { name?: string }) {
 interface WellnessNeedsProps {
   wellnessNeeds?: WellnessNeed[];
   products?: Product[];
+  sectionTitle?: string;
 }
 
-export default function WellnessNeeds({ wellnessNeeds = [], products = [] }: WellnessNeedsProps) {
+export default function WellnessNeeds({
+  wellnessNeeds = [],
+  products = [],
+  sectionTitle = "FIND PRODUCTS BY WELLNESS NEED",
+}: WellnessNeedsProps) {
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const handleImgError = (needId: string) => {
@@ -127,7 +136,7 @@ export default function WellnessNeeds({ wellnessNeeds = [], products = [] }: Wel
         <div className="flex items-center justify-center gap-3 mb-10 text-center">
           <span className="text-[#3b6040] text-lg">🌿</span>
           <h2 className="font-serif text-lg sm:text-xl md:text-2xl font-semibold tracking-[0.18em] text-[#1c3f24] uppercase">
-            FIND PRODUCTS BY WELLNESS NEED
+            {sectionTitle}
           </h2>
           <span className="text-[#3b6040] text-lg">🌿</span>
         </div>
@@ -143,7 +152,7 @@ export default function WellnessNeeds({ wellnessNeeds = [], products = [] }: Wel
             return (
               <Link
                 key={item.id}
-                href={`/shop?wellnessNeed=${encodeURIComponent(displayName)}`}
+                href={localizePath(`/shop?wellnessNeed=${encodeURIComponent(displayName)}`, locale)}
                 className="group flex flex-col items-center text-center p-3.5 rounded-xl bg-white border border-[#e5ece5] hover:border-[#2a4d31] hover:shadow-md transition-all duration-300 hover:-translate-y-1 w-[calc(50%-7px)] sm:w-[165px]"
               >
                 {/* Circular Image / Icon Avatar */}

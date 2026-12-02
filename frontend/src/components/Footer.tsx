@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { getLocaleFromPathname, getUiTranslations, localizePath } from '@/lib/i18n';
 
 interface FooterProps {
   facebookLink?: string;
@@ -22,6 +23,8 @@ export default function Footer({
   address
 }: FooterProps) {
   const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const t = getUiTranslations(locale);
   if (pathname?.startsWith('/seller') || pathname?.startsWith('/buyer') || pathname?.startsWith('/admin')) {
     return null;
   }
@@ -62,13 +65,13 @@ export default function Footer({
                   ARBOVEYA
                 </span>
                 <p className="text-[10px] tracking-[0.15em] text-[#c5a66a] uppercase font-semibold">
-                  Nature&apos;s Healing, Perfected
+                  {t.footer.tagline}
                 </p>
               </div>
             </div>
 
             <p className="text-sm text-[#b2c8b8] leading-relaxed max-w-sm">
-              Dedicated to authentic herbal wellness, crafted from nature&apos;s purest botanical harvests to rejuvenate mind, body, and vitality.
+              {t.footer.description}
             </p>
 
             {/* Direct Connect & Social Icons: Facebook, WhatsApp, Phone, Email */}
@@ -138,29 +141,29 @@ export default function Footer({
           {/* Quick Links */}
           <div className="space-y-3">
             <h4 className="font-serif text-sm font-semibold tracking-[0.15em] text-[#e8dfc7] uppercase">
-              Explore
+              {t.footer.explore}
             </h4>
             <ul className="space-y-2 text-xs text-[#b0c6b6]">
-              <li><Link href="/shop" className="hover:text-white transition-colors">Shop</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="/blog" className="hover:text-white transition-colors">Blogs</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms-and-conditions" className="hover:text-white transition-colors">Terms & Conditions</Link></li>
-              <li><Link href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href={localizePath('/shop', locale)} className="hover:text-white transition-colors">{t.footer.shop}</Link></li>
+              <li><Link href={localizePath('/about', locale)} className="hover:text-white transition-colors">{t.footer.about}</Link></li>
+              <li><Link href={localizePath('/blog', locale)} className="hover:text-white transition-colors">{t.footer.blogs}</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-white transition-colors">{t.footer.privacy}</Link></li>
+              <li><Link href="/terms-and-conditions" className="hover:text-white transition-colors">{t.footer.terms}</Link></li>
+              <li><Link href="/refund-policy" className="hover:text-white transition-colors">{t.footer.refund}</Link></li>
+              <li><Link href={localizePath('/contact', locale)} className="hover:text-white transition-colors">{t.footer.contact}</Link></li>
             </ul>
           </div>
 
           {/* Wellness Focus */}
           <div className="space-y-3">
             <h4 className="font-serif text-sm font-semibold tracking-[0.15em] text-[#e8dfc7] uppercase">
-              Wellness Needs
+              {t.footer.wellnessNeeds}
             </h4>
             <ul className="space-y-2 text-xs text-[#b0c6b6]">
-              <li><Link href="/shop?need=immune-support" className="hover:text-white transition-colors">Immune Support</Link></li>
-              <li><Link href="/shop?need=stress-relaxation" className="hover:text-white transition-colors">Stress & Sleep</Link></li>
-              <li><Link href="/shop?need=digestive-health" className="hover:text-white transition-colors">Digestive Balance</Link></li>
-              <li><Link href="/shop?need=respiratory-health" className="hover:text-white transition-colors">Respiratory Care</Link></li>
+              <li><Link href={localizePath('/shop?need=immune-support', locale)} className="hover:text-white transition-colors">Immune Support</Link></li>
+              <li><Link href={localizePath('/shop?need=stress-relaxation', locale)} className="hover:text-white transition-colors">Stress &amp; Sleep</Link></li>
+              <li><Link href={localizePath('/shop?need=digestive-health', locale)} className="hover:text-white transition-colors">Digestive Balance</Link></li>
+              <li><Link href={localizePath('/shop?need=respiratory-health', locale)} className="hover:text-white transition-colors">Respiratory Care</Link></li>
             </ul>
           </div>
 

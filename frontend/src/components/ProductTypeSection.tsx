@@ -3,15 +3,25 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Category } from '@/types';
 import { Tag, Sparkles } from 'lucide-react';
 import { resolveBackendImageUrl } from '@/lib/api';
+import { getLocaleFromPathname, localizePath } from '@/lib/i18n';
 
 interface ProductTypeSectionProps {
   categories?: Category[];
+  sectionTitle?: string;
+  shopAllLabel?: string;
 }
 
-export default function ProductTypeSection({ categories = [] }: ProductTypeSectionProps) {
+export default function ProductTypeSection({
+  categories = [],
+  sectionTitle = "SHOP BY PRODUCT TYPE",
+  shopAllLabel = "SHOP ALL",
+}: ProductTypeSectionProps) {
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const handleImgError = (catId: string) => {
@@ -26,7 +36,7 @@ export default function ProductTypeSection({ categories = [] }: ProductTypeSecti
         <div className="flex items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-10 text-center">
           <span className="text-[#3b6040] text-base sm:text-lg">🌿</span>
           <h2 className="font-serif text-base sm:text-xl md:text-2xl font-semibold tracking-[0.18em] text-[#1c3f24] uppercase">
-            SHOP BY PRODUCT TYPE
+            {sectionTitle}
           </h2>
           <span className="text-[#3b6040] text-base sm:text-lg">🌿</span>
         </div>
@@ -41,7 +51,7 @@ export default function ProductTypeSection({ categories = [] }: ProductTypeSecti
               return (
                 <Link
                   key={category.id}
-                  href={`/shop?category=${encodeURIComponent(category.name)}`}
+                  href={localizePath(`/shop?category=${encodeURIComponent(category.name)}`, locale)}
                   className="group flex flex-col items-center gap-2 text-center cursor-pointer w-[95px] sm:w-[120px]"
                 >
                   {/* Circular Image Badge */}
@@ -85,10 +95,10 @@ export default function ProductTypeSection({ categories = [] }: ProductTypeSecti
         {/* Centered SHOP ALL Button in the Middle */}
         <div className="mt-10 text-center">
           <Link
-            href="/shop?category=All+Products"
+            href={localizePath('/shop?category=All+Products', locale)}
             className="inline-flex items-center justify-center px-8 py-2.5 bg-[#254b2d] hover:bg-[#1b3a22] text-white text-[11px] font-bold tracking-[0.18em] rounded-xs transition-all duration-200 shadow-sm hover:shadow-md uppercase cursor-pointer"
           >
-            SHOP ALL
+            {shopAllLabel}
           </Link>
         </div>
 

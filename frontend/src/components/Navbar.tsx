@@ -30,6 +30,8 @@ import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import NavbarSearch from '@/components/search/NavbarSearch';
 import ProfileModal from '@/components/profile/ProfileModal';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { getLocaleFromPathname, getUiTranslations, localizePath, stripLocalePrefix } from '@/lib/i18n';
 
 interface NavbarProps {
   cartCount?: number;
@@ -864,11 +866,14 @@ export default function Navbar({ cartCount: propCount }: NavbarProps) {
         ? '/seller'
         : '/buyer';
 
-  const isHomeActive = pathname === '/';
-  const isShopActive = pathname?.startsWith('/shop');
-  const isAboutActive = pathname?.startsWith('/about');
-  const isBlogActive = pathname?.startsWith('/blog');
-  const isContactActive = pathname?.startsWith('/contact');
+  const locale = getLocaleFromPathname(pathname);
+  const t = getUiTranslations(locale);
+  const basePath = stripLocalePrefix(pathname || '/');
+  const isHomeActive = basePath === '/';
+  const isShopActive = basePath.startsWith('/shop');
+  const isAboutActive = basePath.startsWith('/about');
+  const isBlogActive = basePath.startsWith('/blog');
+  const isContactActive = basePath.startsWith('/contact');
 
   return (
     <>
@@ -895,49 +900,49 @@ export default function Navbar({ cartCount: propCount }: NavbarProps) {
           {/* Desktop Navigation Links with Dynamic Active Underline */}
           <nav className="hidden md:flex items-center space-x-4 lg:space-x-6 text-sm font-medium text-[#2d3a30] flex-shrink-0">
             <Link
-              href="/"
+              href={localizePath('/', locale)}
               className={`pb-1 transition-all ${isHomeActive
                   ? 'text-[#1c3f24] font-bold border-b-2 border-[#1c3f24]'
                   : 'hover:text-[#1c3f24] border-b-2 border-transparent hover:border-[#1c3f24]/30'
                 }`}
             >
-              Home
+              {t.nav.home}
             </Link>
             <Link
-              href="/shop"
+              href={localizePath('/shop', locale)}
               className={`pb-1 transition-all ${isShopActive
                   ? 'text-[#1c3f24] font-bold border-b-2 border-[#1c3f24]'
                   : 'hover:text-[#1c3f24] border-b-2 border-transparent hover:border-[#1c3f24]/30'
                 }`}
             >
-              Shop
+              {t.nav.shop}
             </Link>
             <Link
-              href="/about"
+              href={localizePath('/about', locale)}
               className={`pb-1 transition-all ${isAboutActive
                   ? 'text-[#1c3f24] font-bold border-b-2 border-[#1c3f24]'
                   : 'hover:text-[#1c3f24] border-b-2 border-transparent hover:border-[#1c3f24]/30'
                 }`}
             >
-              About Us
+              {t.nav.about}
             </Link>
             <Link
-              href="/blog"
+              href={localizePath('/blog', locale)}
               className={`pb-1 transition-all ${isBlogActive
                   ? 'text-[#1c3f24] font-bold border-b-2 border-[#1c3f24]'
                   : 'hover:text-[#1c3f24] border-b-2 border-transparent hover:border-[#1c3f24]/30'
                 }`}
             >
-              Blogs
+              {t.nav.blogs}
             </Link>
             <Link
-              href="/contact"
+              href={localizePath('/contact', locale)}
               className={`pb-1 transition-all ${isContactActive
                   ? 'text-[#1c3f24] font-bold border-b-2 border-[#1c3f24]'
                   : 'hover:text-[#1c3f24] border-b-2 border-transparent hover:border-[#1c3f24]/30'
                 }`}
             >
-              Contact
+              {t.nav.contact}
             </Link>
 
             {/* Role Portal Shortcut */}
@@ -991,6 +996,11 @@ export default function Navbar({ cartCount: propCount }: NavbarProps) {
             >
               <Search className="w-5 h-5 stroke-[1.75]" />
             </button>
+
+            {/* Language / Region Switcher (Desktop) */}
+            <div className="hidden md:block">
+              <LanguageSwitcher variant="desktop" />
+            </div>
 
             {user ? (
               <div className="relative" ref={dropdownRef}>
@@ -1159,44 +1169,44 @@ export default function Navbar({ cartCount: propCount }: NavbarProps) {
               />
             </div>
             <Link
-              href="/"
+              href={localizePath('/', locale)}
               onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2 rounded-lg text-base font-medium ${isHomeActive ? 'text-[#1c3f24] font-bold bg-[#edf5ee]' : 'text-stone-700 hover:bg-stone-50'
                 }`}
             >
-              Home
+              {t.nav.home}
             </Link>
             <Link
-              href="/shop"
+              href={localizePath('/shop', locale)}
               onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2 rounded-lg text-base font-medium ${isShopActive ? 'text-[#1c3f24] font-bold bg-[#edf5ee]' : 'text-stone-700 hover:bg-stone-50'
                 }`}
             >
-              Shop
+              {t.nav.shop}
             </Link>
             <Link
-              href="/about"
+              href={localizePath('/about', locale)}
               onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2 rounded-lg text-base font-medium ${isAboutActive ? 'text-[#1c3f24] font-bold bg-[#edf5ee]' : 'text-stone-700 hover:bg-stone-50'
                 }`}
             >
-              About Us
+              {t.nav.about}
             </Link>
             <Link
-              href="/blog"
+              href={localizePath('/blog', locale)}
               onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2 rounded-lg text-base font-medium ${isBlogActive ? 'text-[#1c3f24] font-bold bg-[#edf5ee]' : 'text-stone-700 hover:bg-stone-50'
                 }`}
             >
-              Blogs
+              {t.nav.blogs}
             </Link>
             <Link
-              href="/contact"
+              href={localizePath('/contact', locale)}
               onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2 rounded-lg text-base font-medium ${isContactActive ? 'text-[#1c3f24] font-bold bg-[#edf5ee]' : 'text-stone-700 hover:bg-stone-50'
                 }`}
             >
-              Contact
+              {t.nav.contact}
             </Link>
 
             {user && user.role === 'Customer' && (
@@ -1274,6 +1284,9 @@ export default function Navbar({ cartCount: propCount }: NavbarProps) {
             )}
 
 
+
+            {/* Language / Region Switcher (Mobile Drawer) */}
+            <LanguageSwitcher variant="mobile" onSelect={() => setMobileMenuOpen(false)} />
 
             {user ? (
               <div className="pt-4 border-t border-stone-100 space-y-2.5">

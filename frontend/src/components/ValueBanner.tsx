@@ -45,29 +45,37 @@ const valueItems = [
   }
 ];
 
-export default function ValueBanner() {
+export interface ValueBannerProps {
+  items?: { title: string; subtitle: string }[];
+}
+
+export default function ValueBanner({ items }: ValueBannerProps) {
   return (
     <section className="bg-[#2b4c33] text-white py-6 border-y border-[#24402a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-4 items-center">
-          {valueItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex items-center space-x-3.5 px-2 lg:border-r last:border-r-0 border-[#3d6547]"
-            >
-              <div className="flex-shrink-0 p-2 rounded-lg bg-[#3a5f42]/60">
-                {item.icon}
+          {valueItems.map((item, idx) => {
+            const title = items?.[idx]?.title || item.title;
+            const subtitle = items?.[idx]?.subtitle || item.subtitle;
+            return (
+              <div
+                key={idx}
+                className="flex items-center space-x-3.5 px-2 lg:border-r last:border-r-0 border-[#3d6547]"
+              >
+                <div className="flex-shrink-0 p-2 rounded-lg bg-[#3a5f42]/60">
+                  {item.icon}
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold tracking-[0.12em] text-white uppercase">
+                    {title}
+                  </h4>
+                  <p className="text-[11px] text-[#b4d2bc] font-light leading-tight mt-0.5">
+                    {subtitle}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 className="text-xs sm:text-sm font-bold tracking-[0.12em] text-white uppercase">
-                  {item.title}
-                </h4>
-                <p className="text-[11px] text-[#b4d2bc] font-light leading-tight mt-0.5">
-                  {item.subtitle}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

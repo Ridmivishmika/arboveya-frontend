@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { Mail, MapPin, MessageCircle, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { submitContactMessage } from '@/lib/api';
 import { SiteSettings } from '@/types';
+import { getLocaleFromPathname, getUiTranslations } from '@/lib/i18n';
 
 interface ContactClientProps {
   initialSettings?: SiteSettings;
@@ -12,6 +14,9 @@ interface ContactClientProps {
 
 export default function ContactClient({ initialSettings }: ContactClientProps) {
   const { user, token } = useAuth();
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const t = getUiTranslations(locale);
 
   // Form Fields
   const [name, setName] = useState('');
@@ -96,8 +101,11 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
       {/* Centered Page Header - No breadcrumb as requested */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8 sm:pb-12 text-center">
         <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-wider text-stone-900 uppercase">
-          CONTACT US
+          {t.contact.title}
         </h1>
+        <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto mt-2">
+          {t.contact.subtitle}
+        </p>
       </div>
 
       {/* Main 2-Column Content */}
@@ -107,7 +115,7 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
           {/* Left Column: Form */}
           <div className="lg:col-span-7">
             <h2 className="font-serif text-lg sm:text-xl font-bold tracking-wider text-stone-900 uppercase mb-6">
-              WE&apos;D LOVE TO HEAR FROM YOU
+              {t.contact.formTitle}
             </h2>
 
             {/* Notification Banners */}
@@ -132,12 +140,13 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
               {/* Full Name */}
               <div>
                 <label className="block text-xs sm:text-sm text-stone-600 mb-1.5 font-medium">
-                  Full Name
+                  {t.contact.nameLabel}
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
+                  placeholder={t.contact.namePlaceholder}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full px-4 py-2.5 sm:py-3 text-xs sm:text-sm rounded border border-stone-300 bg-white text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#24492d] focus:border-[#24492d] transition"
                 />
@@ -146,12 +155,13 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
               {/* Email Address */}
               <div>
                 <label className="block text-xs sm:text-sm text-stone-600 mb-1.5 font-medium">
-                  Email Address
+                  {t.contact.emailLabel}
                 </label>
                 <input
                   type="email"
                   required
                   value={email}
+                  placeholder={t.contact.emailPlaceholder}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full px-4 py-2.5 sm:py-3 text-xs sm:text-sm rounded border border-stone-300 bg-white text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#24492d] focus:border-[#24492d] transition"
                 />
@@ -160,12 +170,13 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
               {/* Subject */}
               <div>
                 <label className="block text-xs sm:text-sm text-stone-600 mb-1.5 font-medium">
-                  Subject
+                  {t.contact.subjectLabel}
                 </label>
                 <input
                   type="text"
                   required
                   value={subject}
+                  placeholder={t.contact.subjectPlaceholder}
                   onChange={(e) => setSubject(e.target.value)}
                   className="w-full px-4 py-2.5 sm:py-3 text-xs sm:text-sm rounded border border-stone-300 bg-white text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#24492d] focus:border-[#24492d] transition"
                 />
@@ -174,12 +185,13 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
               {/* Your Message */}
               <div>
                 <label className="block text-xs sm:text-sm text-stone-600 mb-1.5 font-medium">
-                  Your Message
+                  {t.contact.messageLabel}
                 </label>
                 <textarea
                   required
                   rows={6}
                   value={message}
+                  placeholder={t.contact.messagePlaceholder}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full px-4 py-2.5 sm:py-3 text-xs sm:text-sm rounded border border-stone-300 bg-white text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#24492d] focus:border-[#24492d] transition resize-y"
                 />
@@ -195,10 +207,10 @@ export default function ContactClient({ initialSettings }: ContactClientProps) {
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>SENDING...</span>
+                      <span>{t.contact.sending}</span>
                     </>
                   ) : (
-                    <span>SEND MESSAGE</span>
+                    <span>{t.contact.sendButton}</span>
                   )}
                 </button>
               </div>

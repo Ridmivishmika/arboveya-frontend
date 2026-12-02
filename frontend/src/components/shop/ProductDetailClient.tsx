@@ -35,7 +35,8 @@ import { Product, ProductReview } from '@/types';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { parseOfferMinQuantity, parseOfferTiers, calculateEffectivePrice } from '@/lib/offerUtils';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import { getLocaleFromPathname, getUiTranslations, localizePath } from '@/lib/i18n';
 import { submitPublicReview, uploadReviewImages, API_BASE_URL, resolveBackendImageUrl, startProductConversation } from '@/lib/api';
 
 // Customer reviews loaded directly from database
@@ -50,6 +51,9 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
   const { user, token } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const t = getUiTranslations(locale);
   // Gallery state
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
@@ -445,9 +449,9 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
         <div className="flex items-center gap-2 flex-wrap">
           <Link href="/" className="hover:text-[#1c3f24] transition-colors">Home</Link>
           <span>&gt;</span>
-          <Link href="/shop" className="hover:text-[#1c3f24] transition-colors">Shop</Link>
+          <Link href={localizePath('/shop', locale)} className="hover:text-[#1c3f24] transition-colors">{t.nav.shop}</Link>
           <span>&gt;</span>
-          <Link href={`/shop?category=${encodeURIComponent(categoryName)}`} className="text-[#516b55] font-medium hover:underline">
+          <Link href={localizePath(`/shop?category=${encodeURIComponent(categoryName)}`, locale)} className="text-[#516b55] font-medium hover:underline">
             {categoryName}
           </Link>
           <span>&gt;</span>
@@ -908,7 +912,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                   className="w-full py-3 px-6 rounded-lg bg-[#24492d] hover:bg-[#1a3821] text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>ADD TO CART</span>
+                  <span>{t.product.addToCart}</span>
                 </button>
 
                 {/* BUY IT NOW Button (Outline Button) */}
@@ -1441,7 +1445,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               YOU MAY ALSO LIKE
             </h2>
             <Link
-              href="/shop"
+              href={localizePath('/shop', locale)}
               className="text-xs font-bold text-[#24492d] hover:underline flex items-center gap-1"
             >
               <span>View All</span>
@@ -1462,7 +1466,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               return (
                 <Link
                   key={rel.id}
-                  href={`/shop/${rel.id}`}
+                  href={localizePath(`/shop/${rel.id}`, locale)}
                   className="group flex flex-col justify-between"
                 >
                   <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#f4f7f4] border border-[#e4ece4] mb-3 group-hover:border-[#24492d]/40 transition-all">

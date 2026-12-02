@@ -5,6 +5,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { getSiteSettings } from '@/lib/api';
+import { getSiteUrl, DEFAULT_KEYWORDS, buildAlternates, buildOrganizationJsonLd } from '@/lib/seo';
 import { CartProvider } from '@/context/CartContext';
 import { AuthProvider } from '@/context/AuthContext';
 import { Analytics } from '@vercel/analytics/next';
@@ -29,8 +30,51 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Arboveya — Nature's Healing, Perfected",
-  description: "Premium herbal wellness products crafted from nature's finest ingredients to support a healthier and balanced lifestyle.",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: "Arboveya — Natural Herbal Wellness & Botanical Products | Europe, USA, Canada & Brazil",
+    template: "%s | Arboveya",
+  },
+  description:
+    "Discover premium herbal wellness products, organic teas, and natural botanical remedies crafted from nature's finest ingredients. Fast international shipping to Europe, UK, USA, Canada, and Brazil.",
+  keywords: DEFAULT_KEYWORDS,
+  alternates: buildAlternates('/', true),
+  openGraph: {
+    type: 'website',
+    locale: 'en_GB',
+    alternateLocale: ['en_US', 'en_CA', 'de_DE', 'fr_FR', 'es_ES', 'it_IT', 'pt_BR'],
+    url: getSiteUrl(),
+    siteName: 'Arboveya',
+    title: "Arboveya — Natural Herbal Wellness & Botanical Products",
+    description:
+      "Premium herbal wellness products crafted from nature's finest ingredients. Shipping to Europe, USA, Canada, Brazil, and worldwide.",
+    images: [
+      {
+        url: '/icon.png',
+        width: 512,
+        height: 512,
+        alt: 'Arboveya Natural Herbal Wellness',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Arboveya — Natural Herbal Wellness & Botanical Products",
+    description:
+      "Premium herbal wellness products crafted from nature's finest ingredients. Shipping to Europe and worldwide.",
+    images: ['/icon.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: {
     icon: [
       { url: '/icon.png', sizes: '32x32', type: 'image/png' },
@@ -49,10 +93,18 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const siteSettings = await getSiteSettings();
+  const orgJsonLd = buildOrganizationJsonLd({
+    facebookLink: siteSettings.facebookLink,
+    whatsAppNumber: siteSettings.whatsAppNumber,
+  });
 
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-white text-[#1a2e20] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         <AuthProvider>
         <CartProvider>
         <Navbar />

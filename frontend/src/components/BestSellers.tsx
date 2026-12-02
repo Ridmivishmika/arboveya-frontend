@@ -3,20 +3,30 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Heart, Star, Tag } from 'lucide-react';
 import { Product } from '@/types';
 import { resolveBackendImageUrl } from '@/lib/api';
 import { parseOfferTiers } from '@/lib/offerUtils';
+import { getLocaleFromPathname, localizePath } from '@/lib/i18n';
 
 interface BestSellersProps {
   products: Product[];
+  sectionTitle?: string;
+  badgeLabel?: string;
 }
 
 function resolveProductImage(url?: string | null): string {
   return resolveBackendImageUrl(url, '/images/herbal-detox-tea.jpg');
 }
 
-export default function BestSellers({ products }: BestSellersProps) {
+export default function BestSellers({
+  products,
+  sectionTitle = "BEST SELLERS",
+  badgeLabel = "BEST SELLER",
+}: BestSellersProps) {
+  const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
   const [wishlist, setWishlist] = useState<{ [key: string]: boolean }>({});
 
   const toggleWishlist = (id: string, e: React.MouseEvent) => {
@@ -36,7 +46,7 @@ export default function BestSellers({ products }: BestSellersProps) {
         <div className="flex items-center justify-center gap-3 mb-8 text-center">
           <span className="text-[#3b6040] text-lg">🌿</span>
           <h2 className="font-serif text-lg sm:text-xl md:text-2xl font-semibold tracking-[0.2em] text-[#1c3f24] uppercase">
-            BEST SELLERS
+            {sectionTitle}
           </h2>
           <span className="text-[#3b6040] text-lg">🌿</span>
         </div>
@@ -63,7 +73,7 @@ export default function BestSellers({ products }: BestSellersProps) {
                   <div className="flex flex-wrap items-center gap-1 flex-1 min-w-0">
                     {product.isBestSeller && (
                       <span className="bg-[#2a4d31] text-white text-[8px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-xs flex-shrink-0">
-                        BEST SELLER
+                        {badgeLabel}
                       </span>
                     )}
                     {hasOffers && (
@@ -87,7 +97,7 @@ export default function BestSellers({ products }: BestSellersProps) {
 
                 {/* Card Body: Left image + Right details */}
                 <Link
-                  href={`/shop/${product.id}`}
+                  href={localizePath(`/shop/${product.id}`, locale)}
                   className="flex items-center gap-2 flex-1 my-1 group-hover:opacity-95 transition-opacity min-w-0"
                 >
                   {/* Left: Product Image */}
