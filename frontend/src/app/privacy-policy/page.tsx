@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Lock, ShieldCheck, ArrowLeft, Clock, Eye, Database, Share2, Cookie, RefreshCw } from 'lucide-react';
+import { buildAlternates } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Arboveya',
+  title: 'Privacy Policy',
   description: 'Learn how Arboveya collects, uses, and protects your personal and transaction data when using our natural herbal store and services.',
+  alternates: buildAlternates('/privacy-policy'),
 };
 
 export default function PrivacyPolicyPage() {

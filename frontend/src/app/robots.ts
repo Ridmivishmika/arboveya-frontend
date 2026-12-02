@@ -1,24 +1,27 @@
 import { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://arboveya.com";
-  const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl.slice(0, -1) : rawBaseUrl;
+  const baseUrl = getSiteUrl();
 
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      allow: ["/", "/shop", "/blog", "/about", "/contact"],
       disallow: [
         "/admin/",
         "/seller/",
         "/buyer/",
         "/account/",
+        "/profile",
         "/cart",
         "/checkout",
         "/login",
         "/register",
+        "/api/",
       ],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  trailingSlash: false,
   images: {
+    unoptimized: true,
     dangerouslyAllowLocalIP: true,
     remotePatterns: [
       { protocol: "http", hostname: "localhost" },
@@ -13,6 +15,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.arboveya.com' }],
+        destination: 'https://arboveya.com/:path*',
+        permanent: true,
+      },
       {
         source: '/terms',
         destination: '/terms-and-conditions',
@@ -33,4 +41,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

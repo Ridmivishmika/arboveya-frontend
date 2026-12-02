@@ -1,4 +1,4 @@
-import {
+﻿import {
   SiteSettings,
   BlogPost,
   CreateBlogPostInput,
@@ -77,7 +77,7 @@ export function resolveBackendImageUrl(url?: string | null, fallback = "/images/
 export async function getSiteSettings(): Promise<SiteSettings> {
   try {
     const res = await fetch(`${API_BASE_URL}/sitesettings`, {
-      cache: "no-store"
+      next: { revalidate: 60 }, signal: AbortSignal.timeout(5000)
     });
     if (!res.ok) throw new Error("Failed to fetch site settings");
     return await res.json();
@@ -127,7 +127,7 @@ export async function getProducts(
     const url = queryString ? `${API_BASE_URL}/products?${queryString}` : `${API_BASE_URL}/products`;
 
     const res = await fetch(url, {
-      cache: "no-store"
+      next: { revalidate: 60 }, signal: AbortSignal.timeout(5000)
     });
     if (!res.ok) throw new Error("Failed to fetch products");
     const data = await res.json();
@@ -191,7 +191,7 @@ export async function getProductsPaginated(
 export async function getProductById(id: string): Promise<Product | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/products/${id}`, {
-      cache: "no-store"
+      next: { revalidate: 60 }, signal: AbortSignal.timeout(5000)
     });
     if (res.ok) {
       return await res.json();
@@ -206,7 +206,7 @@ export async function getProductById(id: string): Promise<Product | null> {
 export async function getRelatedProducts(productId: string, limit: number = 4): Promise<Product[]> {
   try {
     const res = await fetch(`${API_BASE_URL}/products/${productId}/related?limit=${limit}`, {
-      cache: "no-store"
+      next: { revalidate: 60 }, signal: AbortSignal.timeout(5000)
     });
     if (res.ok) {
       return await res.json();
@@ -455,7 +455,7 @@ export async function getCategories(search?: string): Promise<Category[]> {
       ? `${API_BASE_URL}/categories?search=${encodeURIComponent(search)}`
       : `${API_BASE_URL}/categories`;
 
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(url, { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`Failed to fetch categories: ${res.statusText}`);
     return await res.json();
   } catch (error) {
@@ -614,7 +614,7 @@ export async function getWellnessNeeds(search?: string): Promise<WellnessNeed[]>
       ? `${API_BASE_URL}/wellness-needs?search=${encodeURIComponent(search)}`
       : `${API_BASE_URL}/wellness-needs`;
 
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(url, { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`Failed to fetch wellness needs: ${res.statusText}`);
     const data = await res.json();
     return (data || []).map((item: any) => ({
@@ -729,7 +729,7 @@ export async function getPublishedBlogs(search?: string): Promise<BlogPost[]> {
     if (search) params.append("search", search);
     const query = params.toString() ? "?" + params.toString() : "";
     const url = API_BASE_URL + "/blogs" + query;
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(url, { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error("Failed to fetch blogs");
     return await res.json();
   } catch (error) {
@@ -1015,7 +1015,7 @@ export async function deleteContactMessage(
   return true;
 }
 
-// ----------------- Buyer–Seller Messaging APIs ----------------- //
+// ----------------- Buyerâ€“Seller Messaging APIs ----------------- //
 
 export async function startProductConversation(
   productId: string,

@@ -1,26 +1,18 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { getSiteSettings } from '@/lib/api';
+import {
+  buildAlternates,
+  buildOrganizationJsonLd,
+  DEFAULT_KEYWORDS,
+  getSiteUrl,
+} from '@/lib/seo';
 import { CartProvider } from '@/context/CartContext';
 import { AuthProvider } from '@/context/AuthContext';
 import { Analytics } from '@vercel/analytics/next';
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -29,8 +21,51 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Arboveya — Nature's Healing, Perfected",
-  description: "Premium herbal wellness products crafted from nature's finest ingredients to support a healthier and balanced lifestyle.",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: "Arboveya — Natural Herbal Wellness & Botanical Products",
+    template: "%s | Arboveya",
+  },
+  description:
+    "Discover premium herbal wellness products, organic teas, and natural botanical remedies crafted from nature's finest ingredients, with worldwide shipping.",
+  keywords: DEFAULT_KEYWORDS,
+  alternates: buildAlternates('/'),
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    alternateLocale: ['en_GB', 'en_CA', 'en_IE'],
+    url: getSiteUrl(),
+    siteName: 'Arboveya',
+    title: "Arboveya — Natural Herbal Wellness & Botanical Products",
+    description:
+      "Premium herbal wellness products crafted from nature's finest ingredients, with worldwide shipping.",
+    images: [
+      {
+        url: '/icon.png',
+        width: 512,
+        height: 512,
+        alt: 'Arboveya Natural Herbal Wellness',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Arboveya — Natural Herbal Wellness & Botanical Products",
+    description:
+      "Premium herbal wellness products crafted from nature's finest ingredients, with worldwide shipping.",
+    images: ['/icon.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: {
     icon: [
       { url: '/icon.png', sizes: '32x32', type: 'image/png' },
@@ -49,10 +84,25 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const siteSettings = await getSiteSettings();
+  const orgJsonLd = buildOrganizationJsonLd({
+    facebookLink: siteSettings.facebookLink,
+  });
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} h-full`}>
+    <html lang="en" className="h-full">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-white text-[#1a2e20] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         <AuthProvider>
         <CartProvider>
         <Navbar />

@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { RotateCcw, PackageCheck, AlertCircle, ArrowLeft, Clock, Truck, HelpCircle, CheckCircle2, DollarSign } from 'lucide-react';
+import { buildAlternates } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Refund & Return Policy | Arboveya',
+  title: 'Refund & Return Policy',
   description: 'Understand Arboveya 30-day refund, return, and replacement policy for pure botanical products, teas, oils, and remedies.',
+  alternates: buildAlternates('/refund-policy'),
 };
 
 export default function RefundPolicyPage() {

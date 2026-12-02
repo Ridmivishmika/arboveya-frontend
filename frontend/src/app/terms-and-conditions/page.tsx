@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { FileText, Shield, ArrowLeft, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
+import { buildAlternates } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions | Arboveya',
+  title: 'Terms and Conditions',
   description: 'Review the official terms and conditions governing the use of Arboveya online apothecary, order placements, and botanical wellness services.',
+  alternates: buildAlternates('/terms-and-conditions'),
 };
 
 export default function TermsAndConditionsPage() {

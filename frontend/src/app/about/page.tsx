@@ -1,10 +1,19 @@
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
+import type { Metadata } from 'next';
 import React from 'react';
 import Image from 'next/image';
 import { Sprout, ShieldCheck, Heart } from 'lucide-react';
 import { getSiteSettings } from '@/lib/api';
 import { SiteSettings } from '@/types';
+import { buildAlternates } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  title: 'About Us — Pure Herbal Wellness & Botanical Heritage',
+  description:
+    'Learn about Arboveya’s mission to bring pure, ethically sourced herbal and botanical wellness products from trusted growers to customers worldwide.',
+  alternates: buildAlternates('/about'),
+};
 
 const defaultSettings: SiteSettings = {
   aboutHeroSubtitle: 'Rooted in nature, inspired by wellness.',
