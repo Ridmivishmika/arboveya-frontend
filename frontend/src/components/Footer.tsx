@@ -68,7 +68,7 @@ export default function Footer({
             </div>
 
             <p className="text-sm text-[#b2c8b8] leading-relaxed max-w-sm">
-              Dedicated to authentic herbal wellness, crafted from nature&apos;s purest botanical harvests to rejuvenate mind, body, and vitality.
+              Dedicated to authentic herbal wellness — offering pure dried herbal leaves, leaf powders, herbal teas, and seeds from nature&apos;s finest harvests.
             </p>
 
             {/* Direct Connect & Social Icons: Facebook, WhatsApp, Phone, Email */}

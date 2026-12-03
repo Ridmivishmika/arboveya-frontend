@@ -25,12 +25,17 @@ export default async function HomePage() {
     getWellnessNeeds()
   ]);
 
+  const heroDescription =
+    !siteSettings.aboutUsContent || siteSettings.aboutUsContent.includes('vibrant, healthy plants')
+      ? "Arboveya is dedicated to bringing 100% pure dried herbal leaves, botanical leaf powders, organic herbal teas, and natural wellness seeds to support a healthier and balanced lifestyle."
+      : siteSettings.aboutUsContent;
+
   return (
     <div className="w-full">
       {/* 1. Hero Section */}
       <HeroSection
         heroText={siteSettings.homePageHeroText}
-        description={siteSettings.aboutUsContent}
+        description={heroDescription}
       />
 
       {/* 2. Value Proposition Green Banner */}

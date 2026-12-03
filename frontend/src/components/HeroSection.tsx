@@ -24,7 +24,7 @@ export default function HeroSection({
           {/* Pure Botanicals Tag */}
           <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xs border border-[#24492d]/20 text-[#17381f] text-xs font-medium shadow-2xs">
             <Leaf className="w-3.5 h-3.5 text-[#24492d]" />
-            <span>100% Pure & Ethical Botanical Formulations</span>
+            <span>100% Pure &amp; Naturally Dried Botanicals</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal text-[#17381f] leading-[1.12] tracking-tight mb-4">
