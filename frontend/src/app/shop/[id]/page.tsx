@@ -6,6 +6,7 @@ import {
   buildAlternates,
   buildBreadcrumbJsonLd,
   buildProductJsonLd,
+  getProductSpecificKeywords,
   getSiteUrl,
   truncateDescription,
 } from '@/lib/seo';
@@ -27,8 +28,23 @@ export async function generateMetadata({
   const categoryLabel = product.categoryName ? ` | ${product.categoryName}` : '';
   const title = `${product.name}${categoryLabel}`;
   const description = truncateDescription(
-    product.description || product.keyBenefits,
+    product.description || product.keyBenefits || product.ingredients,
     158
+  );
+  const productKeywords = Array.from(
+    new Set(
+      [
+        product.name,
+        ...getProductSpecificKeywords(product.name),
+        product.categoryName,
+        product.wellnessNeedName,
+        product.countryOfOrigin,
+        'dried herbal leaves',
+        'herbal leaf powder',
+        'natural herbal products',
+        'Arboveya',
+      ].filter((k): k is string => Boolean(k))
+    )
   );
   const imageUrl = resolveBackendImageUrl(product.imageUrl);
   const absoluteImage = imageUrl.startsWith('http')
@@ -38,6 +54,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    keywords: productKeywords,
     alternates: buildAlternates(`/shop/${id}`),
     openGraph: {
       title: `${product.name} | Arboveya`,
