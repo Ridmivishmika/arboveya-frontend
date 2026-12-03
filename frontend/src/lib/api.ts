@@ -33,7 +33,24 @@ export function getBackendOrigin(): string {
  * Resolves any image URL (relative /uploads/..., legacy localhost:5287, or remote)
  * to an accessible URL in both local development and hosted production environments.
  */
-export function resolveBackendImageUrl(url?: string | null, fallback = "/images/botanical-sprig.jpg"): string {
+export function optimizeCloudinaryUrl(url: string, maxWidth = 500): string {
+  if (!url.includes("res.cloudinary.com/") || !url.includes("/image/upload/")) {
+    return url;
+  }
+  const marker = "/image/upload/";
+  const idx = url.indexOf(marker);
+  const after = url.slice(idx + marker.length);
+  if (after.startsWith("f_auto") || after.startsWith("q_auto")) {
+    return url;
+  }
+  return `${url.slice(0, idx + marker.length)}f_auto,q_auto,w_${maxWidth},c_limit/${after}`;
+}
+
+export function resolveBackendImageUrl(
+  url?: string | null,
+  fallback = "/images/botanical-sprig.jpg",
+  maxWidth = 500
+): string {
   if (!url || typeof url !== "string") return fallback;
   const trimmed = url.trim();
   if (!trimmed) return fallback;
@@ -70,8 +87,8 @@ export function resolveBackendImageUrl(url?: string | null, fallback = "/images/
     return `https:${trimmed}`;
   }
 
-  // Full remote URLs or other relative assets
-  return trimmed;
+  // Full remote URLs (auto-optimize Cloudinary assets for WebP/AVIF & responsive sizing)
+  return optimizeCloudinaryUrl(trimmed, maxWidth);
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
